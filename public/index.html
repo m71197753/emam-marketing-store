@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر الإمام للتسويق الإلكتروني</title>
+<meta name="description" content="خدمات تسويق إلكتروني: إدارة صفحات، إعلانات ممولة، تصميم ومحتوى.">
+<style>
+:root{--p:#0f766e;--p2:#134e4a;--bg:#f6f8f8;--c:#fff;--t:#1f2937;--m:#6b7280;--a:#f59e0b}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+header{background:linear-gradient(135deg,var(--p2),var(--p));color:#fff;padding:48px 20px 64px;text-align:center}
+header h1{margin:0 0 10px;font-size:clamp(24px,5vw,38px)}header p{margin:0 auto 22px;max-width:560px;opacity:.92}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 22px;font:inherit;font-weight:700;cursor:pointer;background:var(--a);color:#222;text-decoration:none}
+.btn.sec{background:var(--p);color:#fff}.btn:disabled{opacity:.6}
+main{max-width:1050px;margin:-36px auto 40px;padding:0 16px}
+section{background:var(--c);border-radius:16px;padding:26px 20px;margin-bottom:22px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+h2{margin:0 0 16px;color:var(--p2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border:1px solid #e5e7eb;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.card .ic{font-size:30px}.card h3{margin:0}.card p{margin:0;color:var(--m);flex:1}
+.price{font-size:24px;font-weight:700;color:var(--p)}.price small{font-size:13px;color:var(--m);font-weight:400}
+.card.pop{border:2px solid var(--a);position:relative}.badge{position:absolute;top:-12px;right:16px;background:var(--a);padding:2px 12px;border-radius:99px;font-size:13px;font-weight:700}
+ul.f{padding:0 18px 0 0;margin:4px 0 10px;list-style:none}ul.f li:before{content:"✓ ";color:var(--p);font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+.modal.on{display:flex}.box{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+label{display:block;margin:10px 0 4px;font-weight:700;font-size:14px}
+input,textarea,select{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+.row{display:flex;gap:8px;margin-top:14px}.row .btn{flex:1}
+.pay{background:#ecfdf5;border:1px dashed var(--p);border-radius:10px;padding:12px;margin-top:10px;font-size:15px}
+.pay b{direction:ltr;unicode-bidi:embed}
+.err{color:#b91c1c;margin-top:8px;min-height:20px}
+footer{text-align:center;color:var(--m);padding:20px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.steps div{background:#f0fdfa;border-radius:12px;padding:14px}
+</style></head><body>
+<header><h1 id="sn">متجر الإمام للتسويق الإلكتروني</h1><p id="tg"></p><a class="btn" href="#packages">شوف الباقات</a></header>
+<main>
+<section id="about"><h2>مين إحنا</h2><p id="ab"></p>
+<div class="steps"><div><b>1. اختار</b><br>خدمة أو باقة تناسبك.</div><div><b>2. ابعت الطلب</b><br>سيب بياناتك واكتب تفاصيل مشروعك.</div><div><b>3. ادفع</b><br>فودافون كاش أو إنستاباي، وهنأكد الدفع يدويًا.</div><div><b>4. ابدأ الشغل</b><br>نتواصل معاك ونبدأ التنفيذ.</div></div></section>
+<section id="packages"><h2>الباقات</h2><div class="grid" id="pk"></div></section>
+<section id="services"><h2>الخدمات</h2><div class="grid" id="sv"></div></section>
+<section id="contact"><h2>تواصل معانا</h2><p>عندك سؤال قبل ما تطلب؟ كلمنا على واتساب: <a id="wa" href="#" target="_blank" rel="noopener">راسلنا</a></p></section>
+</main>
+<footer id="ft"></footer>
+<div class="modal" id="m"><div class="box"><h3 id="mt">اطلب الخدمة</h3>
+<form id="f"><label>الاسم</label><input name="customer_name" required maxlength="100">
+<label>رقم الموبايل (واتساب)</label><input name="phone" type="tel" required inputmode="tel" maxlength="30" dir="ltr">
+<label>الإيميل (اختياري)</label><input name="email" type="email" maxlength="120" dir="ltr">
+<label>تفاصيل طلبك</label><textarea name="notes" rows="3" maxlength="1000" placeholder="نشاطك، المنصات، أي ملاحظات"></textarea>
+<label>طريقة الدفع</label><select name="payment_method"><option value="vodafone">فودافون كاش</option><option value="instapay">إنستاباي</option></select>
+<div class="err" id="er"></div><div class="row"><button class="btn sec" type="submit" id="sb">إرسال الطلب</button><button class="btn" type="button" id="cx" style="background:#e5e7eb">إلغاء</button></div></form>
+<div id="done" style="display:none"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);let S={},cur=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('ar-EG');
+fetch('/api?r=store').then(r=>r.json()).then(d=>{S=d.settings;document.title=S.store_name;$('sn').textContent=S.store_name;$('tg').textContent=S.tagline;$('ab').textContent=S.about;$('ft').textContent='© '+S.store_name;
+$('wa').href='https://wa.me/'+String(S.whatsapp).replace(/\D/g,'');
+$('pk').innerHTML=d.packages.map(p=>`<div class="card ${p.popular?'pop':''}">${p.popular?'<span class="badge">الأكثر طلبًا</span>':''}<h3>${esc(p.name)}</h3><p>${esc(p.tagline)}</p><div class="price">${fmt(p.price)} ج.م <small>${esc(p.unit)}</small></div><ul class="f">${p.features.split('\n').filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join('')}</ul><button class="btn sec" data-t="package" data-i="${p.id}" data-n="${esc(p.name)}" data-p="${p.price}">اطلب الباقة</button></div>`).join('')||'<p>قريبًا</p>';
+$('sv').innerHTML=d.services.map(s=>`<div class="card"><div class="ic">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p>${esc(s.description)}</p><div class="price"><small>تبدأ من</small> ${fmt(s.price_from)} ج.م</div><button class="btn sec" data-t="service" data-i="${s.id}" data-n="${esc(s.name)}" data-p="${s.price_from}">اطلب الخدمة</button></div>`).join('')||'<p>قريبًا</p>';
+}).catch(()=>{$('pk').textContent='تعذر التحميل، حدّث الصفحة'});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;cur={t:b.dataset.t,i:b.dataset.i,n:b.dataset.n,p:b.dataset.p};$('mt').textContent='طلب: '+cur.n;$('f').style.display='';$('done').style.display='none';$('er').textContent='';$('m').classList.add('on')});
+$('cx').onclick=()=>$('m').classList.remove('on');
+$('f').onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData($('f')));fd.item_type=cur.t;fd.item_id=cur.i;$('sb').disabled=true;$('er').textContent='';
+try{const r=await fetch('/api?r=order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fd)});const j=await r.json();if(!r.ok)throw new Error(j.error||'حصل خطأ');
+const v=fd.payment_method==='vodafone';const to=v?S.vodafone_number:S.instapay_handle;
+$('f').style.display='none';$('done').style.display='block';
+$('done').innerHTML=`<h3>تم استلام طلبك ✅</h3><p>رقم الطلب: <b>#${j.id}</b></p><div class="pay">حوّل <b>${fmt(j.price)} ج.م</b> عن طريق ${v?'فودافون كاش على الرقم':'إنستاباي على العنوان'}:<br><b>${esc(to)}</b><br>بعد التحويل ابعت لنا صورة التحويل ورقم الطلب على واتساب، وهنأكد الدفع ونبدأ التنفيذ.</div><div class="row"><a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/${String(S.whatsapp).replace(/\D/g,'')}?text=${encodeURIComponent('أنا دفعت للطلب رقم #'+j.id)}">ابعت إثبات الدفع</a><button class="btn" style="background:#e5e7eb" onclick="document.getElementById('m').classList.remove('on')">إغلاق</button></div>`;
+}catch(x){$('er').textContent=x.message}finally{$('sb').disabled=false}};
+</script></body></html>
