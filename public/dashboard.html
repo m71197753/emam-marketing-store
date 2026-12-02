@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>لوحة الإدارة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#f3f4f6;color:#1f2937;line-height:1.6}
+.top{background:#134e4a;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.tabs button{border:0;padding:9px 16px;border-radius:8px;background:#fff;font:inherit;cursor:pointer}.tabs button.on{background:#0f766e;color:#fff}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+input,textarea,select{width:100%;padding:8px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 3px}
+.b{border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;background:#0f766e;color:#fff}.b.r{background:#b91c1c}.b.g{background:#e5e7eb;color:#222}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.st{display:inline-block;border-radius:99px;padding:1px 10px;font-size:12px;background:#e5e7eb}
+.s-new{background:#fef3c7}.s-paid{background:#d1fae5}.s-in_progress{background:#dbeafe}.s-done{background:#bbf7d0}.s-cancelled{background:#fee2e2}
+.msg{color:#b91c1c;min-height:20px}.mini{font-size:13px;color:#6b7280}
+#login{max-width:380px;margin:60px auto}
+</style></head><body>
+<div id="login" class="card" style="display:none"><h2 id="lt">تسجيل الدخول</h2><p class="mini" id="lh"></p><label>كلمة السر</label><input type="password" id="pw" autocomplete="current-password"><div class="msg" id="lm"></div><button class="b" id="lb">دخول</button></div>
+<div id="app" style="display:none"><div class="top"><b>لوحة الإدارة</b><span><a href="/" style="color:#fff">المتجر</a> · <button class="b g" id="out">خروج</button></span></div>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="body"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);let D,tab='orders',setup=false;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(r,body){const o=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{};const x=await fetch('/api?r='+r,o);const j=await x.json().catch(()=>({}));if(!x.ok){if(x.status===401&&r.startsWith('admin'))return boot();throw new Error(j.error||'خطأ')}return j}
+async function boot(){const s=await fetch('/api?r=status').then(r=>r.json());setup=s.setup;
+if(s.admin){$('login').style.display='none';$('app').style.display='';D=await api('admin/data');render();return}
+$('app').style.display='none';$('login').style.display='';$('lt').textContent=setup?'إعداد كلمة سر الإدارة':'تسجيل الدخول';$('lh').textContent=setup?'أول مرة: اختار كلمة سر قوية (8 حروف أو أكتر). هتستخدمها لدخول اللوحة.':'';$('lb').textContent=setup?'حفظ ودخول':'دخول'}
+$('lb').onclick=async()=>{try{await api(setup?'setup':'login',{password:$('pw').value});$('pw').value='';boot()}catch(e){$('lm').textContent=e.message}};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('lb').click()};
+$('out').onclick=async()=>{await api('logout',{});boot()};
+const ST={new:'جديد',paid:'تم تأكيد الدفع',in_progress:'قيد التنفيذ',done:'تم التسليم',cancelled:'ملغي'};
+const PM={vodafone:'فودافون كاش',instapay:'إنستاباي','':'-'};
+function render(){const T={orders:'الطلبات ('+D.orders.length+')',packages:'الباقات',services:'الخدمات',settings:'إعدادات المتجر',pass:'كلمة السر'};
+$('tabs').innerHTML=Object.keys(T).map(k=>`<button class="${k===tab?'on':''}" onclick="tab='${k}';render()">${T[k]}</button>`).join('');
+$('body').innerHTML=({orders:rOrders,packages:()=>rList('packages'),services:()=>rList('services'),settings:rSettings,pass:rPass})[tab]()}
+function rOrders(){if(!D.orders.length)return '<div class="card">لسه مفيش طلبات.</div>';
+return D.orders.map(o=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>#${o.id} · ${esc(o.item_name)} (${o.item_type==='package'?'باقة':'خدمة'}) · ${Number(o.price).toLocaleString('ar-EG')} ج.م</b><span class="st s-${o.status}">${ST[o.status]}</span></div>
+<div>${esc(o.customer_name)} · <a href="tel:${esc(o.phone)}" dir="ltr">${esc(o.phone)}</a> · <a target="_blank" rel="noopener" href="https://wa.me/${esc(o.phone.replace(/\D/g,'').replace(/^0/,'20'))}">واتساب</a> ${o.email?' · '+esc(o.email):''}</div>
+<div class="mini">${new Date(o.created_at).toLocaleString('ar-EG')} · الدفع: ${PM[o.payment_method]||'-'}</div>
+${o.notes?`<div>${esc(o.notes)}</div>`:''}
+<div class="g2" style="margin-top:8px"><select onchange="setSt(${o.id},this.value)">${Object.keys(ST).map(k=>`<option value="${k}" ${k===o.status?'selected':''}>${ST[k]}</option>`).join('')}</select><input placeholder="ملاحظة (مثلاً رقم التحويل)" value="${esc(o.admin_note)}" onchange="setNote(${o.id},this.value)"><button class="b r" onclick="del('orders',${o.id})">حذف</button></div></div>`).join('')}
+async function setSt(id,status){await api('admin/order',{id,status});D=await api('admin/data');render()}
+async function setNote(id,v){await api('admin/order',{id,admin_note:v})}
+async function del(t,id){if(!confirm('متأكد من الحذف؟'))return;await api('admin/delete',{table:t,id});D=await api('admin/data');render()}
+const F={services:[['name','الاسم'],['description','الوصف','t'],['icon','أيقونة (إيموجي)'],['price_from','السعر يبدأ من (ج.م)','n'],['sort','الترتيب','n']],
+packages:[['name','الاسم'],['tagline','وصف قصير'],['price','السعر (ج.م)','n'],['unit','الوحدة (شهريًا...)'],['features','المميزات (كل سطر ميزة)','t'],['sort','الترتيب','n']]};
+function form(t,it){it=it||{active:true};return `<div class="card" id="f-${t}-${it.id||'new'}"><div class="g2">${F[t].map(([k,l,ty])=>`<div style="${ty==='t'?'grid-column:1/-1':''}"><label>${l}</label>${ty==='t'?`<textarea data-k="${k}" rows="3">${esc(it[k])}</textarea>`:`<input data-k="${k}" ${ty==='n'?'type="number" min="0"':''} value="${esc(it[k])}">`}</div>`).join('')}</div>
+<label><input type="checkbox" data-k="active" style="width:auto" ${it.active?'checked':''}> ظاهر في المتجر</label>${t==='packages'?`<label><input type="checkbox" data-k="popular" style="width:auto" ${it.popular?'checked':''}> الأكثر طلبًا</label>`:''}
+<div style="margin-top:10px;display:flex;gap:8px"><button class="b" onclick="save('${t}',${it.id||0})">${it.id?'حفظ':'إضافة'}</button>${it.id?`<button class="b r" onclick="del('${t}',${it.id})">حذف</button>`:''}</div></div>`}
+function rList(t){return '<h3>إضافة جديد</h3>'+form(t)+'<h3>الموجود</h3>'+D[t].map(i=>form(t,i)).join('')}
+async function save(t,id){const el=$('f-'+t+'-'+(id||'new'));const b={table:t,id};el.querySelectorAll('[data-k]').forEach(i=>b[i.dataset.k]=i.type==='checkbox'?i.checked:i.value);try{await api('admin/save',b);D=await api('admin/data');render()}catch(e){alert(e.message)}}
+const SF=[['store_name','اسم المتجر'],['tagline','الشعار / وصف قصير'],['about','عن المتجر'],['vodafone_number','رقم فودافون كاش'],['instapay_handle','عنوان إنستاباي'],['whatsapp','رقم واتساب (بصيغة دولية 201xxxxxxxxx)']];
+function rSettings(){return `<div class="card">${SF.map(([k,l])=>`<label>${l}</label><input id="s-${k}" value="${esc(D.settings[k])}">`).join('')}<p class="mini">مهم: غيّر أرقام الدفع والواتساب لأرقامك الحقيقية.</p><button class="b" onclick="saveS()">حفظ</button></div>`}
+async function saveS(){const b={};SF.forEach(([k])=>b[k]=$('s-'+k).value);await api('admin/settings',b);D=await api('admin/data');alert('تم الحفظ')}
+function rPass(){return `<div class="card"><label>كلمة السر الحالية</label><input type="password" id="op"><label>كلمة السر الجديدة</label><input type="password" id="np"><div class="msg" id="pm"></div><button class="b" onclick="chPw()">تغيير</button></div>`}
+async function chPw(){try{await api('admin/password',{old:$('op').value,password:$('np').value});$('pm').style.color='green';$('pm').textContent='تم التغيير'}catch(e){$('pm').style.color='#b91c1c';$('pm').textContent=e.message}}
+boot();
+</script></body></html>
